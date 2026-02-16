@@ -1,0 +1,82 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Панель управления студентами</title>
+  <link rel="stylesheet" href="./styles/style.css">
+</head>
+<body>
+  <div class="container">
+    <h1>Панель управления студентами</h1>
+
+    <section class="panel">
+        <h2>Добавить студента</h2>
+        <form id="student-form" autocomplete="off">
+          <div class="row">
+            <label>Фамилия <input name="surname" type="text" placeholder="Иванов"></label>
+            <label>Имя <input name="name" type="text" placeholder="Иван"></label>
+            <label>Отчество <input name="lastname" type="text" placeholder="Иванович"></label>
+          </div>
+          <div class="row">
+            <label>Дата рождения <input name="birthday" type="date" min="1925-01-01">
+            <div id="birthday-display" class="birthday-format"></div>
+            </label>
+            <label>Год начала обучения <input name="studyStart" type="number" min="2000" max="2025" placeholder="2025"></label>
+            <label>Факультет <select name="faculty">
+                    <option value="">Выберите факультет</option>
+                    <option value="Исторический">Исторический</option>
+                    <option value="Филологический">Филологический</option>
+                    <option value="Математический">Математический</option>
+                    <option value="Физический">Физический</option>
+                    <option value="Юридический">Юридический</option>
+                    </select>
+            </label>
+          </div>
+          <div class="row">
+            <button type="submit" class="btn">Добавить студента</button>
+          </div>
+        </form>
+      </div>
+
+       <div class="form-block">
+        <div id="form-errors" class="errors" aria-live="polite"></div>
+
+      <div class="filters-block">
+        <h2>Фильтры</h2>
+        <div class="filters">
+          <input id="filter-fio" placeholder="ФИО">
+          <select id="filter-faculty">
+            <option value="">Все факультеты</option>
+            <option value="Исторический">Исторический</option>
+            <option value="Филологический">Филологический</option>
+            <option value="Математический">Математический</option>
+            <option value="Физический">Физический</option>
+            <option value="Юридический">Юридический</option>
+            </select>
+          <input id="filter-start" type="number" placeholder="Год начала" min="2000" max="2025">
+          <input id="filter-end" type="number" placeholder="Год окончания" max="2100">
+        </div>
+      </div>
+    </section>
+
+    <section>
+      <table id="students-table" class="students-table">
+        <thead>
+          <tr>
+            <th data-sort="id">№</th>
+            <th data-sort="fio">Ф. И. О.</th>
+            <th data-sort="faculty">Факультет</th>
+            <th data-sort="birthday">Дата рождения и возраст</th>
+            <th data-sort="study">Годы обучения</th>
+            <th>Действия</th>
+          </tr>
+        </thead>
+        <tbody id="students-body"></tbody>
+      </table>
+    </section>
+  </div>
+
+  <script type="module" src="./scripts/main.js"></script>
+</body>
+</html>
